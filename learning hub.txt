@@ -1,0 +1,1156 @@
+text-white shadow-sm whitespace-nowrap transition-all';
+                } else {
+                    btn.className = 'nav-btn px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold text-blue-800 hover:bg-blue-100 whitespace-nowrap transition-all';
+                }
+            });
+
+            if (tabName === 'pastpapers') renderPastPapers();
+            if (tabName === 'videos') renderVideos();
+        }
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // --- පාඩම් කොටස ---
+        function renderSubjectFilterBar() {
+            const bar = document.getElementById('subjectFilterBar');
+            bar.innerHTML = '';
+
+            const allBtn = document.createElement('button');
+            allBtn.className = `px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${
+                state.selectedSubject === 'all' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-blue-50'
+            }`;
+            allBtn.textContent = 'සියලුම විෂයයන් (10)';
+            allBtn.onclick = () => { state.selectedSubject = 'all'; renderSubjectFilterBar(); renderLessons(); };
+            bar.appendChild(allBtn);
+
+            SUBJECTS.forEach(s => {
+                const active = state.selectedSubject === s.id;
+                const btn = document.createElement('button');
+                btn.className = `px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${
+                    active ? 'bg-blue-600 text-white border-blue-600' : <!DOCTYPE html>
+<html lang="si" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ඉගෙනුම් මධ්‍යස්ථානය (LearnHub LK) — 6 සිට 11 ශ්‍රේණිය දක්වා</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans Sinhala', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Noto Sans Sinhala & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* කෙටි සටහන් සහ කාඩ් සඳහා සුමට සජීවීකරණ */
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.16);
+        }
+        /* මුද්‍රණය (Print) සඳහා සැකසුම් */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printablePaperArea, #printablePaperArea * {
+                visibility: visible;
+            }
+            #printablePaperArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+                box-shadow: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- ඉහළ නාවිගේෂන් තීරුව (Header) -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-blue-100 sticky top-0 z-40 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- ලාංඡනය -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('lessons')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center text-white shadow-md shadow-blue-200">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold text-blue-900 leading-tight">ඉගෙනුම් මධ්‍යස්ථානය</h1>
+                        <p class="text-[11px] font-medium text-blue-600">LearnHub LK • 6 සිට 11 ශ්‍රේණිය දක්වා</p>
+                    </div>
+                </div>
+
+                <!-- ඩෙස්ක්ටොප් මෙනුව -->
+                <nav class="hidden md:flex items-center gap-1 bg-blue-50/70 p-1 rounded-xl border border-blue-100">
+                    <button data-tab="lessons" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all">විෂයයන් සහ පාඩම්</button>
+                    <button data-tab="pastpapers" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all">පසුගිය ප්‍රශ්න පත්‍ර</button>
+                    <button data-tab="videos" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all">වීඩියෝ පුස්තකාලය</button>
+                    <button data-tab="quiz" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all">ප්‍රශ්නාවලිය</button>
+                    <button data-tab="add" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all">අලුත් පාඩම් එක් කරන්න</button>
+                </nav>
+
+                <!-- ශ්‍රේණිය තෝරන කොටස (Header) -->
+                <div class="hidden sm:flex items-center gap-2">
+                    <span class="text-xs font-semibold text-slate-500">ශ්‍රේණිය:</span>
+                    <select id="globalGradeSelect" onchange="setGlobalGrade(this.value)" class="bg-blue-50 border border-blue-200 text-blue-900 text-sm font-bold rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="6">6 ශ්‍රේණිය</option>
+                        <option value="7">7 ශ්‍රේණිය</option>
+                        <option value="8">8 ශ්‍රේණිය</option>
+                        <option value="9">9 ශ්‍රේණිය</option>
+                        <option value="10">10 ශ්‍රේණිය</option>
+                        <option value="11">11 ශ්‍රේණිය</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- ජංගම දුරකථන (Mobile) මෙනුව -->
+            <div class="flex md:hidden overflow-x-auto gap-1.5 pb-3 pt-1 no-scrollbar">
+                <button data-tab="lessons" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">පාඩම්</button>
+                <button data-tab="pastpapers" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">පසුගිය ප්‍රශ්න පත්‍ර</button>
+                <button data-tab="videos" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">වීඩියෝ</button>
+                <button data-tab="quiz" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">ප්‍රශ්නාවලිය</button>
+                <button data-tab="add" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">+ එක් කරන්න</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ප්‍රධාන පසුබිම් බැනරය (Hero Section) -->
+    <section class="bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 text-white py-10 px-4 sm:px-6 lg:px-8 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="max-w-2xl text-center md:text-left">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold text-blue-50 mb-3 border border-white/20">
+                    🎓 ශ්‍රී ලංකා පාසල් විෂය නිර්දේශය • සම්පූර්ණයෙන්ම සිංහලෙන්
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug mb-3">
+                    6 සිට 11 ශ්‍රේණිය දක්වා සියලුම විෂයයන්, වීඩියෝ පාඩම් සහ වාර විභාග ප්‍රශ්න පත්‍ර එකම තැනකින්
+                </h2>
+                <p class="text-blue-100 text-sm sm:text-base leading-relaxed">
+                    විෂයයන් 10 ක පාඩම්, කෙටි සටහන්, වීඩියෝ පුස්තකාලය, පළමු, දෙවන සහ තෙවන වාර පසුගිය ප්‍රශ්න පත්‍ර (Past Papers) සහ ලකුණු දීමේ පටිපාටි සමඟ ඔබේ විභාග ජයග්‍රහණය තහවුරු කරගන්න.
+                </p>
+            </div>
+            <!-- ශ්‍රේණි ඉක්මන් තේරීම -->
+            <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20 w-full md:w-auto">
+                <p class="text-xs font-semibold text-blue-100 mb-2.5 text-center">ඔබේ ශ්‍රේණිය තෝරන්න:</p>
+                <div class="grid grid-cols-3 gap-2" id="heroGradeButtons">
+                    <!-- JavaScript මගින් පුරවනු ලැබේ -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ප්‍රධාන අන්තර්ගත ප්‍රදේශය -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 no-print">
+
+        <!-- ටැබ් 1: විෂයයන් සහ පාඩම් (Lessons) -->
+        <section id="tab-lessons" class="tab-content space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-blue-100 shadow-sm">
+                <div>
+                    <h3 class="text-xl font-bold text-blue-900" id="lessonsHeading">6 ශ්‍රේණිය - විෂයයන් 10 සහ පාඩම්</h3>
+                    <p class="text-sm text-slate-500 mt-0.5">විෂයයක් තෝරා එම ශ්‍රේණියට අදාළ පාඩම්, කෙටි සටහන් සහ වීඩියෝ නරඹන්න.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <input type="text" id="lessonSearchInput" oninput="renderLessons()" placeholder="පාඩමක් හෝ විෂයයක් සොයන්න..." class="w-full sm:w-64 px-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+
+            <!-- විෂයයන් පෙරහන් බොත්තම් -->
+            <div id="subjectFilterBar" class="flex flex-wrap gap-2">
+                <!-- JavaScript මගින් පුරවනු ලැබේ -->
+            </div>
+
+            <!-- පාඩම් කාඩ්පත් ජාලය -->
+            <div id="lessonsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- JavaScript මගින් පුරවනු ලැබේ -->
+            </div>
+        </section>
+
+        <!-- ටැබ් 2: පසුගිය ප්‍රශ්න පත්‍ර (Past Papers) - නව අංශය -->
+        <section id="tab-pastpapers" class="tab-content hidden space-y-6">
+            <!-- ශීර්ෂ කොටස -->
+            <div class="bg-gradient-to-r from-blue-900 to-blue-700 text-white p-6 rounded-2xl shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-block px-3 py-1 bg-white/15 rounded-full text-xs font-semibold mb-2">📄 වාර 3 ම ආවරණය වේ (1, 2, 3 වාර)</span>
+                    <h3 class="text-2xl font-bold">පසුගිය ප්‍රශ්න පත්‍ර (Past Papers)</h3>
+                    <p class="text-blue-100 text-sm mt-1">6 සිට 11 ශ්‍රේණිය දක්වා සියලුම විෂයයන් 10 සඳහා පළමු, දෙවන සහ තෙවන වාර විභාග ප්‍රශ්න පත්‍ර සහ ලකුණු දීමේ පටිපාටි.</p>
+                </div>
+                <button onclick="openAddPaperModal()" class="bg-white text-blue-800 hover:bg-blue-50 font-bold px-5 py-3 rounded-xl shadow-sm transition flex items-center justify-center gap-2 shrink-0 text-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    අලුත් ප්‍රශ්න පත්‍රයක් එක් කරන්න
+                </button>
+            </div>
+
+            <!-- පෙරහන් පාලක (Grade, Subject, Term Filters) -->
+            <div class="bg-white p-5 rounded-2xl border border-blue-100 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">ශ්‍රේණිය තෝරන්න</label>
+                    <select id="paperGradeFilter" onchange="renderPastPapers()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="all">සියලුම ශ්‍රේණි (6 - 11)</option>
+                        <option value="6">6 ශ්‍රේණිය</option>
+                        <option value="7">7 ශ්‍රේණිය</option>
+                        <option value="8">8 ශ්‍රේණිය</option>
+                        <option value="9">9 ශ්‍රේණිය</option>
+                        <option value="10">10 ශ්‍රේණිය</option>
+                        <option value="11">11 ශ්‍රේණිය</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">විෂයය තෝරන්න</label>
+                    <select id="paperSubjectFilter" onchange="renderPastPapers()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="all">සියලුම විෂයයන් (10)</option>
+                        <!-- JavaScript මගින් පුරවනු ලැබේ -->
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">වාරය තෝරන්න</label>
+                    <select id="paperTermFilter" onchange="renderPastPapers()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="all">සියලුම වාර (1, 2, 3)</option>
+                        <option value="1">පළමු වාරය (1st Term)</option>
+                        <option value="2">දෙවන වාරය (2nd Term)</option>
+                        <option value="3">තෙවන වාරය (3rd Term)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">ප්‍රශ්න පත්‍රය සොයන්න</label>
+                    <input type="text" id="paperSearchInput" oninput="renderPastPapers()" placeholder="උදා: ගණිතය, 2024..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+
+            <!-- ප්‍රතිඵල ගණන -->
+            <div class="flex items-center justify-between px-1">
+                <p id="pastPaperCount" class="text-sm font-semibold text-slate-600"></p>
+                <button onclick="resetPaperFilters()" class="text-xs font-bold text-blue-600 hover:text-blue-800 underline">පෙරහන් යළි සකසන්න</button>
+            </div>
+
+            <!-- ප්‍රශ්න පත්‍ර ජාලය -->
+            <div id="pastPapersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- JavaScript මගින් පුරවනු ලැබේ -->
+            </div>
+        </section>
+
+        <!-- ටැබ් 3: වීඩියෝ පුස්තකාලය (Videos) -->
+        <section id="tab-videos" class="tab-content hidden space-y-6">
+            <div class="bg-white p-5 rounded-2xl border border-blue-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h3 class="text-xl font-bold text-blue-900">වීඩියෝ පුස්තකාලය</h3>
+                    <p class="text-sm text-slate-500 mt-0.5">සියලුම ශ්‍රේණිවල සහ විෂයයන්වල පාඩම් වීඩියෝ නරඹන්න.</p>
+                </div>
+                <select id="videoSubjectFilter" onchange="renderVideos()" class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="all">සියලුම විෂයයන්</option>
+                </select>
+            </div>
+            <div id="videosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- JavaScript මගින් පුරවනු ලැබේ -->
+            </div>
+        </section>
+
+        <!-- ටැබ් 4: ප්‍රශ්නාවලිය (Quiz) -->
+        <section id="tab-quiz" class="tab-content hidden max-w-3xl mx-auto space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-blue-100 shadow-sm">
+                <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+                    <div>
+                        <h3 class="text-xl font-bold text-blue-900">දැනුම මිනුම් ප්‍රශ්නාවලිය</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">ඔබේ විෂය දැනුම පරීක්ෂා කර ලකුණු ලබාගන්න.</p>
+                    </div>
+                    <span id="quizProgressBadge" class="bg-blue-50 text-blue-700 font-bold text-xs px-3 py-1.5 rounded-full border border-blue-200">ප්‍රශ්නය 1 / 5</span>
+                </div>
+
+                <div id="quizContainer">
+                    <!-- JavaScript මගින් පුරවනු ලැබේ -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ටැබ් 5: අලුත් පාඩම් / වීඩියෝ එක් කරන්න (Add Custom Lesson/Video) -->
+        <section id="tab-add" class="tab-content hidden max-w-2xl mx-auto space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-blue-100 shadow-sm">
+                <h3 class="text-xl font-bold text-blue-900 mb-1">අලුත් පාඩමක් හෝ වීඩියෝවක් එක් කරන්න</h3>
+                <p class="text-sm text-slate-500 mb-6">ඔබ එක් කරන පාඩම් සහ YouTube වීඩියෝ සබැඳි ඔබගේ බ්‍රව්සරයේ (localStorage) සුරැකේ.</p>
+
+                <form id="addLessonForm" onsubmit="handleAddLesson(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">ශ්‍රේණිය</label>
+                            <select id="newLessonGrade" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                <option value="6">6 ශ්‍රේණිය</option>
+                                <option value="7">7 ශ්‍රේණිය</option>
+                                <option value="8">8 ශ්‍රේණිය</option>
+                                <option value="9">9 ශ්‍රේණිය</option>
+                                <option value="10">10 ශ්‍රේණිය</option>
+                                <option value="11">11 ශ්‍රේණිය</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">විෂයය</label>
+                            <select id="newLessonSubject" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                <!-- JavaScript මගින් පුරවනු ලැබේ -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">පාඩමේ මාතෘකාව</label>
+                        <input type="text" id="newLessonTitle" required placeholder="උදා: ප්‍රතිශත සහ අනුපාත" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">කෙටි සටහන / විස්තරය</label>
+                        <textarea id="newLessonNote" required rows="3" placeholder="පාඩම පිළිබඳ වැදගත් කරුණු මෙහි ලියන්න..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">YouTube වීඩියෝ සබැඳිය (විකල්පයි)</label>
+                            <input type="url" id="newLessonVideo" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">කාලය (උදා: මිනිත්තු 15)</label>
+                            <input type="text" id="newLessonDuration" placeholder="මිනිත්තු 20" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow-md transition">
+                        පාඩම සුරකින්න
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- පාදම (Footer) -->
+    <footer class="bg-white border-t border-blue-100 py-6 mt-10 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm font-bold text-blue-900">ඉගෙනුම් මධ්‍යස්ථානය (LearnHub LK)</p>
+            <p class="text-xs text-slate-500 mt-1">6 සිට 11 ශ්‍රේණිය දක්වා ශ්‍රී ලාංකික පාසල් දරුවන් වෙනුවෙන් නිර්මාණය කරන ලද නොමිලේ අධ්‍යාපනික වේදිකාවකි.</p>
+        </div>
+    </footer>
+
+    <!-- පණිවිඩ දැනුම්දීමේ කොටුව (Toast Notification) -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 no-print">
+        <div class="bg-blue-900 text-white px-5 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm font-semibold border border-blue-700">
+            <span id="toastIcon">✅</span>
+            <span id="toastMsg">සාර්ථකව සුරකින ලදී!</span>
+        </div>
+    </div>
+
+    <!-- වීඩියෝ ප්ලේයර් මොඩලය (Video Modal) -->
+    <div id="videoModal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+                <div>
+                    <h4 id="videoModalTitle" class="font-bold text-blue-900 text-lg">වීඩියෝ පාඩම</h4>
+                    <p id="videoModalMeta" class="text-xs text-slate-500"></p>
+                </div>
+                <button onclick="closeVideoModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+            </div>
+            <div class="bg-slate-900 aspect-video w-full flex items-center justify-center relative" id="videoModalFrameWrap">
+                <!-- iframe හෝ සෙවුම් පණිවිඩය -->
+            </div>
+            <div class="p-5 bg-blue-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p id="videoModalNote" class="text-sm text-slate-700 leading-relaxed"></p>
+                <a id="videoExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 transition">
+                    YouTube හි බලන්න
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ප්‍රශ්න පත්‍රය සහ ලකුණු දීමේ පටිපාටිය බැලීමේ මොඩලය (Past Paper Preview Modal) -->
+    <div id="paperPreviewModal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- මොඩල් ශීර්ෂය -->
+            <div class="flex items-center justify-between px-5 py-4 bg-blue-900 text-white no-print">
+                <div>
+                    <h4 id="paperModalTitle" class="font-bold text-base sm:text-lg">ප්‍රශ්න පත්‍ර පෙරදසුන</h4>
+                    <p id="paperModalSubtitle" class="text-xs text-blue-200 mt-0.5"></p>
+                </div>
+                <button onclick="closePaperPreviewModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold">✕</button>
+            </div>
+
+            <!-- ටැබ් තෝරාගැනීම (ප්‍රශ්න පත්‍රය / ලකුණු දීමේ පටිපාටිය) -->
+            <div class="flex items-center gap-2 px-5 py-3 bg-blue-50 border-b border-blue-100 no-print">
+                <button id="modalTabPaper" onclick="switchPaperModalMode('paper')" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white shadow-sm">
+                    📄 ප්‍රශ්න පත්‍රය
+                </button>
+                <button id="modalTabScheme" onclick="switchPaperModalMode('scheme')" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-blue-700 border border-blue-200 hover:bg-blue-100">
+                    ✅ ලකුණු දීමේ පටිපාටිය (Marking Scheme)
+                </button>
+                <button onclick="window.print()" class="ml-auto px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white flex items-center gap-1.5">
+                    🖨️ මුද්‍රණය කරන්න (Print)
+                </button>
+            </div>
+
+            <!-- අන්තර්ගතය -->
+            <div class="p-5 sm:p-8 overflow-y-auto flex-1 bg-slate-50" id="printablePaperArea">
+                <div id="paperModalContent" class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-sm max-w-3xl mx-auto">
+                    <!-- JavaScript මගින් පුරවනු ලැබේ -->
+                </div>
+            </div>
+
+            <!-- පාදම ක්‍රියා බොත්තම් -->
+            <div class="px-5 py-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 no-print">
+                <a id="paperExternalSearchBtn" href="#" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-bold text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-4 py-2 rounded-xl transition flex items-center gap-2">
+                    🌐 අන්තර්ජාලයෙන් PDF සොයන්න / බාගන්න
+                </a>
+                <a id="paperCustomUrlBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-xl transition flex items-center gap-2">
+                    📥 සබැඳිය විවෘත කරන්න (PDF / Drive)
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- අලුත් ප්‍රශ්න පත්‍රයක් එක් කිරීමේ මොඩලය (Add Custom Past Paper Modal) -->
+    <div id="addPaperModal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-4 bg-blue-800 text-white">
+                <h4 class="font-bold text-lg">අලුත් පසුගිය ප්‍රශ්න පත්‍රයක් එක් කරන්න</h4>
+                <button onclick="closeAddPaperModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold">✕</button>
+            </div>
+            <form onsubmit="handleAddPastPaper(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">ශ්‍රේණිය</label>
+                        <select id="cpGrade" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold">
+                            <option value="6">6 ශ්‍රේණිය</option>
+                            <option value="7">7 ශ්‍රේණිය</option>
+                            <option value="8">8 ශ්‍රේණිය</option>
+                            <option value="9">9 ශ්‍රේණිය</option>
+                            <option value="10">10 ශ්‍රේණිය</option>
+                            <option value="11">11 ශ්‍රේණිය</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">වාරය</label>
+                        <select id="cpTerm" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold">
+                            <option value="1">පළමු වාරය</option>
+                            <option value="2">දෙවන වාරය</option>
+                            <option value="3">තෙවන වාරය</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">විෂයය</label>
+                    <select id="cpSubject" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold">
+                        <!-- JavaScript මගින් පුරවනු ලැබේ -->
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">ප්‍රශ්න පත්‍රයේ මාතෘකාව</label>
+                    <input type="text" id="cpTitle" required placeholder="උදා: බස්නාහිර පළාත් වාර විභාග ප්‍රශ්න පත්‍රය" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">වර්ෂය</label>
+                        <input type="number" id="cpYear" value="2024" min="2010" max="2030" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">කාලය</label>
+                        <input type="text" id="cpDuration" value="පැය 2" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">ලකුණු</label>
+                        <input type="text" id="cpMarks" value="ලකුණු 100" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">PDF හෝ Google Drive සබැඳිය (URL)</label>
+                    <input type="url" id="cpUrl" required placeholder="https://drive.google.com/..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">ලකුණු දීමේ පටිපාටියේ සබැඳිය (විකල්පයි)</label>
+                    <input type="url" id="cpSchemeUrl" placeholder="https://drive.google.com/..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeAddPaperModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm">අවලංගු කරන්න</button>
+                    <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-sm shadow-md">සුරකින්න</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- ශ්‍රී ලංකා විෂය නිර්දේශයේ විෂයයන් 10 ---
+        const SUBJECTS = [
+            { id: 'maths', name: 'ගණිතය', icon: '📐', color: 'bg-blue-100 text-blue-800 border-blue-200' },
+            { id: 'science', name: 'විද්‍යාව', icon: '🔬', color: 'bg-cyan-100 text-cyan-800 border-cyan-200' },
+            { id: 'sinhala', name: 'සිංහල', icon: '📘', color: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
+            { id: 'english', name: 'ඉංග්‍රීසි', icon: '🔤', color: 'bg-sky-100 text-sky-800 border-sky-200' },
+            { id: 'history', name: 'ඉතිහාසය', icon: '🏛️', color: 'bg-amber-100 text-amber-800 border-amber-200' },
+            { id: 'geography', name: 'භූගෝල විද්‍යාව', icon: '🌍', color: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+            { id: 'civic', name: 'පුරවැසි අධ්‍යාපනය', icon: '⚖️', color: 'bg-violet-100 text-violet-800 border-violet-200' },
+            { id: 'health', name: 'සෞඛ්‍ය හා ශාරීරික අධ්‍යාපනය', icon: '🏃', color: 'bg-rose-100 text-rose-800 border-rose-200' },
+            { id: 'buddhism', name: 'බුද්ධ ධර්මය', icon: '☸️', color: 'bg-yellow-100 text-yellow-800 border-yellow-200' },
+            { id: 'ict', name: 'තොරතුරු හා සන්නිවේදන තාක්ෂණය', icon: '💻', color: 'bg-teal-100 text-teal-800 border-teal-200' }
+        ];
+
+        const TERM_LABELS = {
+            1: 'පළමු වාරය',
+            2: 'දෙවන වාරය',
+            3: 'තෙවන වාරය'
+        };
+
+        // --- ප්‍රාථමික ප්‍රශ්නාවලිය (Sinhala Quiz) ---
+        const QUIZ_QUESTIONS = [
+            {
+                subject: 'ගණිතය',
+                question: 'ත්‍රිකෝණයක අභ්‍යන්තර කෝණ තුනේ එකතුව කීයද?',
+                options: ['90°', '180°', '270°', '360°'],
+                answer: 1,
+                explanation: 'ඕනෑම තල ත්‍රිකෝණයක අභ්‍යන්තර කෝණ තුනේ එකතුව සැමවිටම 180° කි.'
+            },
+            {
+                subject: 'විද්‍යාව',
+                question: 'ශාක ප්‍රභාසංශ්ලේෂණයේදී වායුගෝලයට මුදා හරින වායුව කුමක්ද?',
+                options: ['කාබන් ඩයොක්සයිඩ්', 'නයිට්‍රජන්', 'ඔක්සිජන්', 'හයිඩ්‍රජන්'],
+                answer: 2,
+                explanation: 'ප්‍රභාසංශ්ලේෂණ ක්‍රියාවලියේ අතුරු ඵලයක් ලෙස ඔක්සිජන් වායුව පිට වේ.'
+            },
+            {
+                subject: 'ඉතිහාසය',
+                question: 'ශ්‍රී ලංකාවේ පළමු රාජධානිය ලෙස සැලකෙන්නේ කුමක්ද?',
+                options: ['පොළොන්නරුව', 'අනුරාධපුරය', 'මහනුවර', 'සීගිරිය'],
+                answer: 1,
+                explanation: 'පණ්ඩුකාභය රජු විසින් අනුරාධපුරය ක්‍රමවත් නගරයක් ලෙස ඉදිකර රාජධානිය පිහිටුවන ලදී.'
+            },
+            {
+                subject: 'තොරතුරු හා සන්නිවේදන තාක්ෂණය',
+                question: 'පරිගණකයේ මොළය ලෙස හඳුන්වනු ලබන්නේ කුමක්ද?',
+                options: ['RAM', 'Hard Disk', 'CPU (මධ්‍ය සැකසුම් ඒකකය)', 'Monitor'],
+                answer: 2,
+                explanation: 'CPU (Central Processing Unit) මඟින් සියලුම ගණනය කිරීම් සහ පාලන කටයුතු සිදු කරයි.'
+            },
+            {
+                subject: 'භූගෝල විද්‍යාව',
+                question: 'ශ්‍රී ලංකාවේ උසම කඳු මුදුන කුමක්ද?',
+                options: ['සමනල කන්ද', 'පිදුරුතලාගල', 'කිරිගල්පොත්ත', 'නකල්ස්'],
+                answer: 1,
+                explanation: 'මුහුදු මට්ටමේ සිට මීටර් 2,524 ක් උස පිදුරුතලාගල ශ්‍රී ලංකාවේ උසම කඳු මුදුනයි.'
+            }
+        ];
+
+        // --- තත්වය (Application State) ---
+        let state = {
+            activeTab: 'lessons',
+            selectedGrade: '6',
+            selectedSubject: 'all',
+            currentQuizIndex: 0,
+            quizScore: 0,
+            quizAnswered: false,
+            customLessons: JSON.parse(localStorage.getItem('learnhub_custom_lessons') || '[]'),
+            customPapers: JSON.parse(localStorage.getItem('learnhub_custom_papers') || '[]'),
+            activePaperObj: null,
+            activePaperMode: 'paper'
+        };
+
+        // --- පාඩම් දත්ත උත්පාදකය (6 සිට 11 දක්වා සියලුම විෂයයන් 10 සඳහා) ---
+        function generateDefaultLessons() {
+            const list = [];
+            for (let grade = 6; grade <= 11; grade++) {
+                SUBJECTS.forEach((subj, idx) => {
+                    list.push({
+                        id: `def-${grade}-${subj.id}-1`,
+                        grade: String(grade),
+                        subjectId: subj.id,
+                        title: `${grade} ශ්‍රේණිය - ${subj.name} මූලික පාඩම 01`,
+                        note: `${grade} ශ්‍රේණියේ ${subj.name} විෂය නිර්දේශයට අදාළ ප්‍රධාන සංකල්ප, නිර්වචන සහ ආදර්ශ ගැටලු මෙම පාඩමෙන් සරලව විස්තර කෙරේ.`,
+                        duration: `මිනිත්තු ${15 + (idx % 4) * 5}`,
+                        videoUrl: ''
+                    });
+                    list.push({
+                        id: `def-${grade}-${subj.id}-2`,
+                        grade: String(grade),
+                        subjectId: subj.id,
+                        title: `${grade} ශ්‍රේණිය - ${subj.name} පුනරීක්ෂණ හා අභ්‍යාස 02`,
+                        note: `වාර විභාග සඳහා වැදගත් වන ${subj.name} කෙටි සටහන්, ආකෘති ප්‍රශ්න සහ පිළිතුරු ලියන නිවැරදි ක්‍රමවේදයන් මෙහි අඩංගු වේ.`,
+                        duration: `මිනිත්තු ${20 + (idx % 3) * 5}`,
+                        videoUrl: ''
+                    });
+                });
+            }
+            return list;
+        }
+
+        // --- පසුගිය ප්‍රශ්න පත්‍ර දත්ත උත්පාදකය (6 සිට 11, විෂයයන් 10, වාර 3 ම) ---
+        function generateDefaultPapers() {
+            const papers = [];
+            for (let grade = 6; grade <= 11; grade++) {
+                const duration = grade >= 10 ? 'පැය 3' : 'පැය 2';
+                const year = grade >= 10 ? 2024 : 2024 - (grade % 2);
+                SUBJECTS.forEach(subj => {
+                    for (let term = 1; term <= 3; term++) {
+                        papers.push({
+                            id: `paper-${grade}-${subj.id}-${term}`,
+                            grade: String(grade),
+                            subjectId: subj.id,
+                            term: String(term),
+                            title: `${grade} ශ්‍රේණිය ${subj.name} - ${TERM_LABELS[term]} වාර විභාග ප්‍රශ්න පත්‍රය`,
+                            duration: duration,
+                            marks: 'ලකුණු 100',
+                            year: String(year),
+                            url: '',
+                            schemeUrl: '',
+                            isCustom: false
+                        });
+                    }
+                });
+            }
+            return papers;
+        }
+
+        const DEFAULT_LESSONS = generateDefaultLessons();
+        const DEFAULT_PAPERS = generateDefaultPapers();
+
+        // --- ආරම්භක සැකසුම් (Init) ---
+        window.addEventListener('DOMContentLoaded', () => {
+            populateSubjectSelects();
+            renderHeroGradeButtons();
+            renderSubjectFilterBar();
+            switchTab('lessons');
+            renderLessons();
+            renderPastPapers();
+            renderVideos();
+            renderQuiz();
+        });
+
+        function populateSubjectSelects() {
+            const selectIds = ['paperSubjectFilter', 'videoSubjectFilter', 'newLessonSubject', 'cpSubject'];
+            selectIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                SUBJECTS.forEach(s => {
+                    const opt = document.createElement('option');
+                    opt.value = s.id;
+                    opt.textContent = `${s.icon} ${s.name}`;
+                    el.appendChild(opt);
+                });
+            });
+        }
+
+        function renderHeroGradeButtons() {
+            const wrap = document.getElementById('heroGradeButtons');
+            wrap.innerHTML = '';
+            for (let g = 6; g <= 11; g++) {
+                const active = String(g) === state.selectedGrade;
+                const btn = document.createElement('button');
+                btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition ${
+                    active ? 'bg-white text-blue-800 shadow-md' : 'bg-white/15 text-white hover:bg-white/25'
+                }`;
+                btn.textContent = `${g} ශ්‍රේණිය`;
+                btn.onclick = () => setGlobalGrade(String(g));
+                wrap.appendChild(btn);
+            }
+        }
+
+        function setGlobalGrade(grade) {
+            state.selectedGrade = String(grade);
+            document.getElementById('globalGradeSelect').value = state.selectedGrade;
+            document.getElementById('paperGradeFilter').value = state.selectedGrade;
+            document.getElementById('newLessonGrade').value = state.selectedGrade;
+            renderHeroGradeButtons();
+            renderLessons();
+            renderPastPapers();
+            showToast(`${grade} ශ්‍රේණිය තෝරා ගන්නා ලදී.`);
+        }
+
+        // --- ටැබ් මාරු කිරීම ---
+        function switchTab(tabName) {
+            state.activeTab = tabName;
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+            const activeSec = document.getElementById(`tab-${tabName}`);
+            if (activeSec) activeSec.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isMatch = btn.dataset.tab === tabName;
+                if (isMatch) {
+                    btn.className = 'nav-btn px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 'bg-white text-slate-700 border-slate-200 hover:bg-blue-50'
+                }`;
+                btn.textContent = `${s.icon} ${s.name}`;
+                btn.onclick = () => { state.selectedSubject = s.id; renderSubjectFilterBar(); renderLessons(); };
+                bar.appendChild(btn);
+            });
+        }
+
+        function getSubjectById(id) {
+            return SUBJECTS.find(s => s.id === id) || SUBJECTS[0];
+        }
+
+        function renderLessons() {
+            const grid = document.getElementById('lessonsGrid');
+            const search = (document.getElementById('lessonSearchInput').value || '').toLowerCase();
+            document.getElementById('lessonsHeading').textContent = `${state.selectedGrade} ශ්‍රේණිය - විෂයයන් 10 සහ පාඩම්`;
+
+            const combined = [...state.customLessons, ...DEFAULT_LESSONS].filter(l => {
+                if (l.grade !== state.selectedGrade) return false;
+                if (state.selectedSubject !== 'all' && l.subjectId !== state.selectedSubject) return false;
+                const subjName = getSubjectById(l.subjectId).name.toLowerCase();
+                if (search && !l.title.toLowerCase().includes(search) && !subjName.includes(search) && !l.note.toLowerCase().includes(search)) return false;
+                return true;
+            });
+
+            if (combined.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white p-10 rounded-2xl border border-slate-200 text-center text-slate-500 font-semibold">සෙවුමට ගැළපෙන පාඩම් හමු නොවීය.</div>`;
+                return;
+            }
+
+            grid.innerHTML = combined.map(lesson => {
+                const subj = getSubjectById(lesson.subjectId);
+                return `
+                    <article class="bg-white rounded-2xl border border-blue-100 p-5 shadow-sm card-hover flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg border ${subj.color}">${subj.icon} ${subj.name}</span>
+                                <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">⏱ ${lesson.duration}</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-base leading-snug mb-2">${lesson.title}</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">${lesson.note}</p>
+                        </div>
+                        <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
+                            <button onclick='openVideoModal(${JSON.stringify(lesson).replace(/'/g, "&apos;")})' class="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-1.5">
+                                ▶ වීඩියෝව නරඹන්න
+                            </button>
+                            <button onclick="jumpToSubjectPapers('${lesson.grade}', '${lesson.subjectId}')" class="px-3 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold border border-blue-200 transition" title="පසුගිය ප්‍රශ්න පත්‍ර">
+                                📄 පත්‍ර
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function jumpToSubjectPapers(grade, subjectId) {
+            document.getElementById('paperGradeFilter').value = grade;
+            document.getElementById('paperSubjectFilter').value = subjectId;
+            document.getElementById('paperTermFilter').value = 'all';
+            switchTab('pastpapers');
+        }
+
+        // --- පසුගිය ප්‍රශ්න පත්‍ර (Past Papers) කොටස ---
+        function resetPaperFilters() {
+            document.getElementById('paperGradeFilter').value = 'all';
+            document.getElementById('paperSubjectFilter').value = 'all';
+            document.getElementById('paperTermFilter').value = 'all';
+            document.getElementById('paperSearchInput').value = '';
+            renderPastPapers();
+        }
+
+        function renderPastPapers() {
+            const gradeF = document.getElementById('paperGradeFilter').value;
+            const subjF = document.getElementById('paperSubjectFilter').value;
+            const termF = document.getElementById('paperTermFilter').value;
+            const search = (document.getElementById('paperSearchInput').value || '').toLowerCase();
+
+            const allPapers = [...state.customPapers, ...DEFAULT_PAPERS];
+            const filtered = allPapers.filter(p => {
+                if (gradeF !== 'all' && p.grade !== gradeF) return false;
+                if (subjF !== 'all' && p.subjectId !== subjF) return false;
+                if (termF !== 'all' && p.term !== termF) return false;
+                const subjName = getSubjectById(p.subjectId).name.toLowerCase();
+                if (search && !p.title.toLowerCase().includes(search) && !subjName.includes(search) && !p.year.includes(search)) return false;
+                return true;
+            });
+
+            document.getElementById('pastPaperCount').textContent = `ප්‍රශ්න පත්‍ර ${filtered.length} ක් හමුවිය`;
+            const grid = document.getElementById('pastPapersGrid');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white p-10 rounded-2xl border border-slate-200 text-center text-slate-500 font-semibold">තෝරාගත් පෙරහන් සඳහා ප්‍රශ්න පත්‍ර හමු නොවීය.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(paper => {
+                const subj = getSubjectById(paper.subjectId);
+                const termBadgeColor = paper.term === '1'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : paper.term === '2'
+                    ? 'bg-amber-50 text-amber-700 border-amber-200'
+                    : 'bg-purple-50 text-purple-700 border-purple-200';
+
+                return `
+                    <div class="bg-white rounded-2xl border border-blue-100 p-5 shadow-sm card-hover flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg border ${subj.color}">${subj.icon} ${subj.name}</span>
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg border ${termBadgeColor}">${TERM_LABELS[paper.term]}</span>
+                            </div>
+
+                            <h4 class="font-bold text-slate-900 text-base leading-snug mb-3">${paper.title}</h4>
+
+                            <div class="grid grid-cols-3 gap-2 mb-4 bg-slate-50 p-2.5 rounded-xl text-center border border-slate-100">
+                                <div>
+                                    <p class="text-[10px] text-slate-400 font-semibold">වර්ෂය</p>
+                                    <p class="text-xs font-bold text-slate-800">${paper.year}</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] text-slate-400 font-semibold">කාලය</p>
+                                    <p class="text-xs font-bold text-slate-800">${paper.duration}</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] text-slate-400 font-semibold">ලකුණු</p>
+                                    <p class="text-xs font-bold text-blue-700">${paper.marks}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 pt-2 border-t border-slate-100">
+                            <button onclick='openPaperPreviewModal(${JSON.stringify(paper).replace(/'/g, "&apos;")}, "paper")' class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-1.5">
+                                📄 ප්‍රශ්න පත්‍රය බලන්න / බාගන්න
+                            </button>
+                            <button onclick='openPaperPreviewModal(${JSON.stringify(paper).replace(/'/g, "&apos;")}, "scheme")' class="w-full bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold py-2 rounded-xl transition flex items-center justify-center gap-1.5">
+                                ✅ ලකුණු දීමේ පටිපාටිය (Marking Scheme)
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- ප්‍රශ්න පත්‍ර පෙරදසුන් මොඩලය ---
+        function openPaperPreviewModal(paper, mode) {
+            state.activePaperObj = paper;
+            const subj = getSubjectById(paper.subjectId);
+            document.getElementById('paperModalTitle').textContent = paper.title;
+            document.getElementById('paperModalSubtitle').textContent = `${paper.grade} ශ්‍රේණිය • ${subj.name} • ${TERM_LABELS[paper.term]} • ${paper.year} • ${paper.duration} • ${paper.marks}`;
+
+            // බාහිර සෙවුම් සබැඳිය
+            const query = encodeURIComponent(`grade ${paper.grade} ${subj.name} term ${paper.term} past paper sinhala pdf`);
+            document.getElementById('paperExternalSearchBtn').href = `https://www.google.com/search?q=${query}`;
+
+            switchPaperModalMode(mode);
+            document.getElementById('paperPreviewModal').classList.remove('hidden');
+        }
+
+        function switchPaperModalMode(mode) {
+            state.activePaperMode = mode;
+            const paper = state.activePaperObj;
+            if (!paper) return;
+
+            const subj = getSubjectById(paper.subjectId);
+            const btnPaper = document.getElementById('modalTabPaper');
+            const btnScheme = document.getElementById('modalTabScheme');
+            const customUrlBtn = document.getElementById('paperCustomUrlBtn');
+
+            if (mode === 'paper') {
+                btnPaper.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white shadow-sm';
+                btnScheme.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-blue-700 border border-blue-200 hover:bg-blue-100';
+                if (paper.url) {
+                    customUrlBtn.href = paper.url;
+                    customUrlBtn.textContent = '📥 ප්‍රශ්න පත්‍ර PDF / Drive සබැඳිය විවෘත කරන්න';
+                    customUrlBtn.classList.remove('hidden');
+                } else {
+                    customUrlBtn.classList.add('hidden');
+                }
+            } else {
+                btnScheme.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm';
+                btnPaper.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-blue-700 border border-blue-200 hover:bg-blue-100';
+                if (paper.schemeUrl) {
+                    customUrlBtn.href = paper.schemeUrl;
+                    customUrlBtn.textContent = '📥 ලකුණු දීමේ පටිපාටිය විවෘත කරන්න';
+                    customUrlBtn.classList.remove('hidden');
+                } else {
+                    customUrlBtn.classList.add('hidden');
+                }
+            }
+
+            const content = document.getElementById('paperModalContent');
+            if (mode === 'paper') {
+                content.innerHTML = `
+                    <div class="text-center border-b-2 border-slate-800 pb-4 mb-6">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">ශ්‍රී ලංකා පාසල් වාර විභාග ආදර්ශ ප්‍රශ්න පත්‍රය</p>
+                        <h3 class="text-xl font-extrabold text-slate-900 mt-1">${paper.grade} ශ්‍රේණිය - ${subj.name}</h3>
+                        <p class="text-sm font-bold text-blue-800 mt-0.5">${TERM_LABELS[paper.term]} - ${paper.year}</p>
+                        <div class="flex justify-between text-xs font-bold text-slate-600 mt-4 pt-2 border-t border-slate-200">
+                            <span>කාලය: ${paper.duration}</span>
+                            <span>මුළු ලකුණු: ${paper.marks}</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6 text-xs text-blue-900">
+                        <p class="font-bold mb-1">උපදෙස්:</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>සියලුම ප්‍රශ්නවලට පැහැදිලිව පිළිතුරු සපයන්න.</li>
+                            <li>I කොටස සඳහා නිවැරදි පිළිතුර තෝරා යටින් ඉරක් අඳින්න.</li>
+                            <li>II කොටසේ ප්‍රශ්න සඳහා වෙනම පිළිතුරු පත්‍රයක පිළිතුරු ලියන්න.</li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-5 text-sm text-slate-800">
+                        <div>
+                            <h5 class="font-bold text-base border-b border-slate-200 pb-1 mb-3">I කොටස — බහුවරණ ප්‍රශ්න (ලකුණු 40)</h5>
+                            <p class="mb-2"><strong>01.</strong> ${paper.grade} ශ්‍රේණියේ ${subj.name} ${TERM_LABELS[paper.term]} විෂය නිර්දේශයට අදාළ මූලික සංකල්පය නිවැරදිව හඳුන්වන පිළිතුර තෝරන්න.</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pl-4 text-slate-700">
+                                <span>(1) මූලික ප්‍රකාශය A</span>
+                                <span>(2) මූලික ප්‍රකාශය B</span>
+                                <span>(3) මූලික ප්‍රකාශය C</span>
+                                <span>(4) මූලික ප්‍රකාශය D</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h5 class="font-bold text-base border-b border-slate-200 pb-1 mb-3">II කොටස — ව්‍යුහගත රචනා ප්‍රශ්න (ලකුණු 60)</h5>
+                            <p class="mb-2"><strong>01.</strong> (අ) ${subj.name} පාඩමෙන් උගත් ප්‍රධාන ලක්ෂණ 3ක් කෙටියෙන් නම් කරන්න. <span class="text-slate-500 text-xs">(ලකුණු 06)</span></p>
+                            <p class="mb-2">(ආ) ප්‍රායෝගික උදාහරණයක් ඇසුරෙන් එහි වැදගත්කම පැහැදිලි කරන්න. <span class="text-slate-500 text-xs">(ලකුණු 08)</span></p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                content.innerHTML = `
+                    <div class="text-center border-b-2 border-emerald-700 pb-4 mb-6">
+                        <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold mb-2">ලකුණු දීමේ පටිපාටිය (Marking Scheme)</span>
+                        <h3 class="text-xl font-extrabold text-slate-900">${paper.grade} ශ්‍රේණිය - ${subj.name}</h3>
+                        <p class="text-sm font-bold text-emerald-700 mt-0.5">${TERM_LABELS[paper.term]} - ${paper.year}</p>
+                    </div>
+
+                    <div class="space-y-4 text-sm text-slate-800">
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+                            <h5 class="font-bold text-emerald-900 mb-2">I කොටස සඳහා ලකුණු වෙන් කිරීම</h5>
+                            <p class="text-slate-700">නිවැරදි බහුවරණ පිළිතුරක් සඳහා ලකුණු <strong>02</strong> බැගින් ප්‍රශ්න 20 සඳහා මුළු ලකුණු <strong>40</strong> ක් හිමි වේ.</p>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-xl p-4">
+                            <h5 class="font-bold text-slate-900 mb-2">II කොටස සඳහා පිළිතුරු මාර්ගෝපදේශය</h5>
+                            <ul class="list-disc list-inside space-y-1.5 text-slate-700">
+                                <li>නිවැරදි ලක්ෂණ 3ක් නම් කිරීමට: ලකුණු 02 × 3 = <strong>06</strong></li>
+                                <li>උදාහරණ සහිතව පැහැදිලි කිරීමට: <strong>08</strong></li>
+                                <li>පැහැදිලි අත්අකුරු සහ පිළිවෙළට ඉදිරිපත් කිරීමට විශේෂ අවධානය යොමු කරන්න.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function closePaperPreviewModal() {
+            document.getElementById('paperPreviewModal').classList.add('hidden');
+        }
+
+        // --- අලුත් ප්‍රශ්න පත්‍රයක් එක් කිරීම ---
+        function openAddPaperModal() {
+            document.getElementById('cpGrade').value = state.selectedGrade;
+            document.getElementById('addPaperModal').classList.remove('hidden');
+        }
+
+        function closeAddPaperModal() {
+            document.getElementById('addPaperModal').classList.add('hidden');
+        }
+
+        function handleAddPastPaper(e) {
+            e.preventDefault();
+            const newPaper = {
+                id: 'cp-' + Date.now(),
+                grade: document.getElementById('cpGrade').value,
+                term: document.getElementById('cpTerm').value,
+                subjectId: document.getElementById('cpSubject').value,
+                title: document.getElementById('cpTitle').value.trim(),
+                year: document.getElementById('cpYear').value.trim(),
+                duration: document.getElementById('cpDuration').value.trim(),
+                marks: document.getElementById('cpMarks').value.trim(),
+                url: document.getElementById('cpUrl').value.trim(),
+                schemeUrl: document.getElementById('cpSchemeUrl').value.trim(),
+                isCustom: true
+            };
+
+            state.customPapers.unshift(newPaper);
+            localStorage.setItem('learnhub_custom_papers', JSON.stringify(state.customPapers));
+
+            e.target.reset();
+            closeAddPaperModal();
+            document.getElementById('paperGradeFilter').value = newPaper.grade;
+            document.getElementById('paperSubjectFilter').value = newPaper.subjectId;
+            document.getElementById('paperTermFilter').value = newPaper.term;
+            renderPastPapers();
+            showToast('නව ප්‍රශ්න පත්‍රය සාර්ථකව සුරකින ලදී!');
+        }
+
+        // --- වීඩියෝ පුස්තකාලය ---
+        function renderVideos() {
+            const subjF = document.getElementById('videoSubjectFilter').value;
+            const grid = document.getElementById('videosGrid');
+            const items = [...state.customLessons, ...DEFAULT_LESSONS].filter(l => subjF === 'all' || l.subjectId === subjF).slice(0, 24);
+
+            grid.innerHTML = items.map(v => {
+                const subj = getSubjectById(v.subjectId);
+                return `
+                    <div class="bg-white rounded-2xl border border-blue-100 overflow-hidden shadow-sm card-hover">
+                        <div class="bg-gradient-to-br from-blue-800 to-indigo-800 h-36 flex items-center justify-center relative cursor-pointer" onclick='openVideoModal(${JSON.stringify(v).replace(/'/g, "&apos;")})'>
+                            <div class="w-12 h-12 rounded-full bg-white/90 text-blue-700 flex items-center justify-center shadow-lg text-lg font-bold">▶</div>
+                            <span class="absolute bottom-2.5 right-2.5 bg-slate-900/75 text-white text-[11px] font-semibold px-2 py-0.5 rounded-md">${v.duration}</span>
+                        </div>
+                        <div class="p-4">
+                            <span class="text-[11px] font-bold text-blue-700">${v.grade} ශ්‍රේණිය • ${subj.name}</span>
+                            <h4 class="font-bold text-slate-900 text-sm mt-1 line-clamp-2">${v.title}</h4>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getYouTubeEmbedUrl(url) {
+            if (!url) return null;
+            const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
+            return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+        }
+
+        function openVideoModal(lesson) {
+            const subj = getSubjectById(lesson.subjectId);
+            document.getElementById('videoModalTitle').textContent = lesson.title;
+            document.getElementById('videoModalMeta').textContent = `${lesson.grade} ශ්‍රේණිය • ${subj.name} • ${lesson.duration}`;
+            document.getElementById('videoModalNote').textContent = lesson.note;
+
+            const embed = getYouTubeEmbedUrl(lesson.videoUrl);
+            const wrap = document.getElementById('videoModalFrameWrap');
+            const extBtn = document.getElementById('videoExternalLink');
+
+            if (embed) {
+                wrap.innerHTML = `<iframe class="w-full h-full" src="${embed}" frameborder="0" allowfullscreen></iframe>`;
+                extBtn.href = lesson.videoUrl;
+            } else {
+                const searchQ = encodeURIComponent(`${lesson.grade} ශ්‍රේණිය ${subj.name} ${lesson.title}`);
+                wrap.innerHTML = `
+                    <div class="text-center p-6 text-white">
+                        <p class="text-4xl mb-3">🎬</p>
+                        <p class="font-bold text-base mb-1">YouTube වීඩියෝ පාඩම</p>
+                        <p class="text-xs text-slate-300 max-w-sm mx-auto">මෙම පාඩමට අදාළ සිංහල වීඩියෝ පාඩම් YouTube හි නැරඹීමට පහත බොත්තම ඔබන්න.</p>
+                    </div>`;
+                extBtn.href = `https://www.youtube.com/results?search_query=${searchQ}`;
+            }
+
+            document.getElementById('videoModal').classList.remove('hidden');
+        }
+
+        function closeVideoModal() {
+            document.getElementById('videoModalFrameWrap').innerHTML = '';
+            document.getElementById('videoModal').classList.add('hidden');
+        }
+
+        // --- ප්‍රශ්නාවලිය (Quiz Engine) ---
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            const badge = document.getElementById('quizProgressBadge');
+
+            if (state.currentQuizIndex >= QUIZ_QUESTIONS.length) {
+                badge.textContent = 'අවසන්!';
+                container.innerHTML = `
+                    <div class="text-center py-6">
+                        <div class="text-5xl mb-3">🎉</div>
+                        <h4 class="text-2xl font-bold text-blue-900 mb-2">ඔබ ප්‍රශ්නාවලිය අවසන් කළා!</h4>
+                        <p class="text-lg font-bold text-emerald-600 mb-6">ඔබේ ලකුණු: ${state.quizScore} / ${QUIZ_QUESTIONS.length}</p>
+                        <button onclick="restartQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl transition">නැවත උත්සාහ කරන්න</button>
+                    </div>`;
+                return;
+            }
+
+            const q = QUIZ_QUESTIONS[state.currentQuizIndex];
+            badge.textContent = `ප්‍රශ්නය ${state.currentQuizIndex + 1} / ${QUIZ_QUESTIONS.length}`;
+
+            container.innerHTML = `
+                <span class="inline-block text-xs font-bold bg-blue-50 text-blue-700 px-3 py-1 rounded-lg mb-3">${q.subject}</span>
+                <h4 class="text-lg font-bold text-slate-900 mb-5 leading-relaxed">${q.question}</h4>
+                <div class="space-y-3" id="quizOptions">
+                    ${q.options.map((opt, idx) => `
+                        <button onclick="answerQuiz(${idx})" class="w-full text-left px-4 py-3.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50 text-sm font-semibold text-slate-800 transition">
+                            ${opt}
+                        </button>
+                    `).join('')}
+                </div>
+                <div id="quizFeedback" class="hidden mt-5 p-4 rounded-xl text-sm"></div>
+            `;
+        }
+
+        function answerQuiz(idx) {
+            if (state.quizAnswered) return;
+            state.quizAnswered = true;
+            const q = QUIZ_QUESTIONS[state.currentQuizIndex];
+            const fb = document.getElementById('quizFeedback');
+            const correct = idx === q.answer;
+            if (correct) state.quizScore++;
+
+            fb.className = `mt-5 p-4 rounded-xl text-sm border ${correct ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}`;
+            fb.innerHTML = `
+                <p class="font-bold mb-1">${correct ? '✅ නිවැරදියි!' : '❌ වැරදියි!'}</p>
+                <p class="mb-3">${q.explanation}</p>
+                <button onclick="nextQuizQuestion()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-lg">ඊළඟ ප්‍රශ්නය →</button>
+            `;
+            fb.classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            state.currentQuizIndex++;
+            state.quizAnswered = false;
+            renderQuiz();
+        }
+
+        function restartQuiz() {
+            state.currentQuizIndex = 0;
+            state.quizScore = 0;
+            state.quizAnswered = false;
+            renderQuiz();
+        }
+
+        // --- අලුත් පාඩමක් එක් කිරීම ---
+        function handleAddLesson(e) {
+            e.preventDefault();
+            const newLesson = {
+                id: 'custom-' + Date.now(),
+                grade: document.getElementById('newLessonGrade').value,
+                subjectId: document.getElementById('newLessonSubject').value,
+                title: document.getElementById('newLessonTitle').value.trim(),
+                note: document.getElementById('newLessonNote').value.trim(),
+                videoUrl: document.getElementById('newLessonVideo').value.trim(),
+                duration: document.getElementById('newLessonDuration').value.trim() || 'මිනිත්තු 15'
+            };
+
+            state.customLessons.unshift(newLesson);
+            localStorage.setItem('learnhub_custom_lessons', JSON.stringify(state.customLessons));
+            e.target.reset();
+            setGlobalGrade(newLesson.grade);
+            switchTab('lessons');
+            showToast('නව පාඩම සාර්ථකව සුරකින ලදී!');
+        }
+
+        // --- දැනුම්දීම් (Toast) ---
+        let toastTimer;
+        function showToast(message) {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastMsg').textContent = message;
+            box.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
+        }
+    </script>
+</body>
+</html>

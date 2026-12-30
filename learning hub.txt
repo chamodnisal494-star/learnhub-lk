@@ -1,35 +1,4 @@
-text-white shadow-sm whitespace-nowrap transition-all';
-                } else {
-                    btn.className = 'nav-btn px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold text-blue-800 hover:bg-blue-100 whitespace-nowrap transition-all';
-                }
-            });
-
-            if (tabName === 'pastpapers') renderPastPapers();
-            if (tabName === 'videos') renderVideos();
-        }
-
-        document.querySelectorAll('.nav-btn').forEach(btn => {
-            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-        });
-
-        // --- පාඩම් කොටස ---
-        function renderSubjectFilterBar() {
-            const bar = document.getElementById('subjectFilterBar');
-            bar.innerHTML = '';
-
-            const allBtn = document.createElement('button');
-            allBtn.className = `px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${
-                state.selectedSubject === 'all' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-blue-50'
-            }`;
-            allBtn.textContent = 'සියලුම විෂයයන් (10)';
-            allBtn.onclick = () => { state.selectedSubject = 'all'; renderSubjectFilterBar(); renderLessons(); };
-            bar.appendChild(allBtn);
-
-            SUBJECTS.forEach(s => {
-                const active = state.selectedSubject === s.id;
-                const btn = document.createElement('button');
-                btn.className = `px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${
-                    active ? 'bg-blue-600 text-white border-blue-600' : <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="si" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
@@ -697,7 +666,38 @@ text-white shadow-sm whitespace-nowrap transition-all';
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 const isMatch = btn.dataset.tab === tabName;
                 if (isMatch) {
-                    btn.className = 'nav-btn px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 'bg-white text-slate-700 border-slate-200 hover:bg-blue-50'
+                    btn.className = 'nav-btn px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white shadow-sm whitespace-nowrap transition-all';
+                } else {
+                    btn.className = 'nav-btn px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold text-blue-800 hover:bg-blue-100 whitespace-nowrap transition-all';
+                }
+            });
+
+            if (tabName === 'pastpapers') renderPastPapers();
+            if (tabName === 'videos') renderVideos();
+        }
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // --- පාඩම් කොටස ---
+        function renderSubjectFilterBar() {
+            const bar = document.getElementById('subjectFilterBar');
+            bar.innerHTML = '';
+
+            const allBtn = document.createElement('button');
+            allBtn.className = `px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${
+                state.selectedSubject === 'all' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-blue-50'
+            }`;
+            allBtn.textContent = 'සියලුම විෂයයන් (10)';
+            allBtn.onclick = () => { state.selectedSubject = 'all'; renderSubjectFilterBar(); renderLessons(); };
+            bar.appendChild(allBtn);
+
+            SUBJECTS.forEach(s => {
+                const active = state.selectedSubject === s.id;
+                const btn = document.createElement('button');
+                btn.className = `px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${
+                    active ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-blue-50'
                 }`;
                 btn.textContent = `${s.icon} ${s.name}`;
                 btn.onclick = () => { state.selectedSubject = s.id; renderSubjectFilterBar(); renderLessons(); };
